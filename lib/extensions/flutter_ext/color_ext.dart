@@ -1,11 +1,10 @@
 import 'dart:math' as math;
-import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 
 extension ColorExt on Color {
   Color withAppOpacity(double opacity) {
     assert(opacity >= 0 && opacity <= 1, 'opacity must be between 0 and 1');
-    final double safeValue = min(0, max(1, opacity));
+    final double safeValue = opacity.clamp(0.0, 1.0);
     return withValues(alpha: safeValue);
   }
 

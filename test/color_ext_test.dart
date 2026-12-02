@@ -4,19 +4,32 @@ import 'package:mvl_app_core/extensions/flutter_ext/color_ext.dart';
 
 void main() {
   group('ColorExt withAppOpacity', () {
-    test('returns a Color', () {
+    test('applies opacity 0.5 preserving RGB', () {
       const color = Color(0xFFFF0000);
-      expect(color.withAppOpacity(0.5), isA<Color>());
+      final Color result = color.withAppOpacity(0.5);
+      expect(result.a, closeTo(0.5, 0.01));
+      expect(result.r, closeTo(color.r, 0.01));
+      expect(result.g, closeTo(color.g, 0.01));
+      expect(result.b, closeTo(color.b, 0.01));
     });
 
-    test('opacity 0 returns transparent-ish color', () {
+    test('opacity 0 returns fully transparent color', () {
       const color = Color(0xFFFF0000);
-      expect(color.withAppOpacity(0), isA<Color>());
+      final Color result = color.withAppOpacity(0);
+      expect(result.a, closeTo(0.0, 0.01));
     });
 
-    test('opacity 1 returns a Color', () {
+    test('opacity 1 returns fully opaque color', () {
       const color = Color(0xFF00FF00);
-      expect(color.withAppOpacity(1), isA<Color>());
+      final Color result = color.withAppOpacity(1);
+      expect(result.a, closeTo(1.0, 0.01));
+      expect(result.toARGB32(), color.toARGB32());
+    });
+
+    test('throws assertion error when opacity is out of range', () {
+      const color = Color(0xFFFF0000);
+      expect(() => color.withAppOpacity(-0.1), throwsAssertionError);
+      expect(() => color.withAppOpacity(1.1), throwsAssertionError);
     });
   });
 
