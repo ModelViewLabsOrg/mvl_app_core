@@ -3,6 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:jiffy/jiffy.dart';
 import 'package:mvl_app_core/extensions/date_time_ext_extras.dart';
 import 'package:mvl_app_core/extensions/string_extension.dart';
+import 'package:timezone/data/latest_all.dart' as tz_data;
+import 'package:timezone/timezone.dart' as tz;
 
 export 'package:mvl_app_core/extensions/date_time_ext_extras.dart';
 
@@ -204,4 +206,19 @@ extension DateTimeExt on DateTime {
 
     return thisYearDate;
   }
+
+  DateTime brTz() {
+    // App startup loads this in initLocale. Callers that run earlier
+    // (tests, a charge check before locale setup) still need the database.
+    if (!tz.timeZoneDatabase.isInitialized) {
+      tz_data.initializeTimeZones();
+    }
+
+    return tz.TZDateTime.from(
+      toUtc(),
+      tz.getLocation('America/Sao_Paulo'),
+    );
+  }
+
+  bool isBeforeBrToday() => onlyDate().isBefore(Dt.todayBrTz());
 }

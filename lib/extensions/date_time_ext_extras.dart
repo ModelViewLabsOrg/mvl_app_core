@@ -91,6 +91,14 @@ class Dt {
   };
 
   static List<WeekDays> get weekDaysBusiness => WeekDays.values.where((w) => w.isBusiness).toList();
+
+  static DateTime nowBrTz() => clock.now().brTz();
+
+  /// Calendar day in America/Sao_Paulo, with the clock stripped.
+  ///
+  /// [nowBrTz] is a TZDateTime. DateFormat reads the device zone, so a
+  /// `yyyy-MM-dd` string has to come from this plain date.
+  static DateTime todayBrTz() => nowBrTz().onlyDate();
 }
 
 extension StringDateExt on String {
