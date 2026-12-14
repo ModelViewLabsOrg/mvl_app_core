@@ -9,7 +9,7 @@ module:
   androidX: true
 
 environment:
-  sdk: ^3.12.1
+  sdk: ^3.12.0
 
 dependencies:
   flutter:
